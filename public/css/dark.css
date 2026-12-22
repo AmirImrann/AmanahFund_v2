@@ -1,0 +1,107 @@
+/*
+ * AmanahFund dark mode.
+ * Works only when <html> has the class "dark" (see components/dark-mode.blade.php).
+ */
+
+.theme-toggle {
+    position: fixed; right: 20px; bottom: 20px; z-index: 40;
+    width: 46px; height: 46px; padding: 0; margin: 0;
+    border: 1px solid #dce5de; border-radius: 50%;
+    background: #ffffff; box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    font-size: 20px; line-height: 1; cursor: pointer;
+}
+.theme-toggle:hover { transform: scale(1.06); }
+.theme-toggle:focus-visible { outline: 3px solid #087f68; outline-offset: 3px; }
+@media print { .theme-toggle { display: none; } }
+html.dark .theme-toggle { background: #1f2c28; border-color: #2d3d38; }
+
+/* Page */
+html.dark { color-scheme: dark; }
+html.dark body,
+html.dark body.bg-slate-50,
+html.dark .min-h-screen.bg-gray-100 { background: #0f1715 !important; color: #eef5f2; }
+
+html.dark :is(.bg-amber-100, .bg-amber-50, .bg-orange-50, .empty-message, .pending, .resubmitted) {
+    background-color: #3d2f12; }
+
+html.dark :is(.bg-blue-50) { background-color: #182f4a; }
+
+html.dark :is(.bg-gray-100, .bg-gray-50, .bg-slate-100, .bg-slate-50, .hover\:bg-gray-100:hover,
+    .hover\:bg-gray-50:hover, .hover\:bg-slate-100:hover, .hover\:bg-slate-50:hover, .org img,
+    .org-placeholder, .tabung-info, .slot-price, .success) { background-color: #1f2c28; }
+
+html.dark :is(.bg-green-100, .bg-green-50, .bg-indigo-50, .bg-teal-100, .bg-teal-50,
+    .tip-option[aria-pressed="true"], .continue:disabled, .approved) { background-color: #143a2c; }
+
+html.dark :is(.bg-red-100, .bg-red-50, .hover\:bg-red-50:hover, .error, .rejected) {
+    background-color: #42201f; }
+
+html.dark :is(.bg-white, .navbar, .btn-outline, .stats, .org-card, .card, .tabung-select,
+    .quantity-control button, .tip-option) { background-color: #17211e; }
+
+html.dark :is(.border-amber-200, .empty-message) { border-color: #63501f; }
+
+html.dark :is(.border-blue-200) { border-color: #294a70; }
+
+html.dark :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-slate-100,
+    .border-slate-200, .border-slate-300, .divide-gray-100 > *, .divide-slate-100 > *,
+    .hover\:border-gray-300:hover, .org-card:hover, .empty-state, .navbar, .card, .org,
+    .tabung-select, .tabung-info, .quantity-control button, .quantity-control input, .tip-option,
+    .summary-row, .success, .section-divider) { border-color: #2d3d38; }
+
+html.dark :is(.border-green-100, .border-green-200, .border-teal-100) { border-color: #23573f; }
+
+html.dark :is(.border-red-200, .error) { border-color: #6b302d; }
+
+html.dark :is(.hover\:text-gray-500:hover, .text-gray-400, .text-gray-500, .text-slate-400,
+    .text-slate-500, footer p, .heading p, .org p, .slot-description, .tabung-description,
+    .tabung-info p, .slot-price span, .hint, .summary-row span, .note, .muted) { color: #9db0a8; }
+
+html.dark :is(.hover\:text-gray-700:hover, .text-gray-600, .text-gray-700, .text-slate-600,
+    .text-slate-700) { color: #cddad5; }
+
+html.dark :is(.hover\:text-gray-800:hover, .hover\:text-gray-900:hover, .text-gray-800,
+    .text-gray-900, .text-slate-800, .text-slate-900, .brand span, .tabung-select,
+    .tabung-info strong, .quantity-control input) { color: #eef5f2; }
+
+html.dark :is(.hover\:text-indigo-800:hover, .hover\:text-teal-800:hover,
+    .hover\:text-teal-900:hover, .text-green-600, .text-green-700, .text-green-800, .text-teal-800,
+    .text-teal-900) { color: #8fe3bd; }
+
+html.dark :is(.hover\:text-red-700:hover, .text-red-600, .text-red-700, .text-red-800, .field-error,
+    .error, .rejected) { color: #ffaaa3; }
+
+html.dark :is(.hover\:text-teal-700:hover, .text-indigo-600, .text-indigo-700, .text-teal-600,
+    .text-teal-700, .brand, .back, .org-placeholder, .slot-price strong, .quantity-control button,
+    .tip-option[aria-pressed="true"], .total strong, .success, .approved) { color: #4cc9a8; }
+
+html.dark :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900, .text-orange-600,
+    .text-orange-700, .empty-message, .pending, .resubmitted) { color: #f5cd7a; }
+
+html.dark :is(.text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900) { color: #a5cbff; }
+
+html.dark :is(.details) { background-color: #0f1715; }
+
+/* Homepage uses colour variables */
+html.dark {
+    --ink: #eef5f2; --muted: #9db0a8; --border: #2d3d38;
+    --background: #0f1715; --green: #4cc9a8; --green-light: #143a2c;
+}
+
+/* Main buttons */
+html.dark :is(.btn-primary, .bg-teal-600, .bg-green-600, .bg-gray-800) { background-color: #0a7d66; color: #ffffff; }
+html.dark :is(.btn-primary, .bg-teal-600, .bg-green-600, .bg-gray-800):hover { background-color: #096853; }
+
+/* Form fields */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea { background-color: #1f2c28; color: #eef5f2; border-color: #40544d; }
+html.dark :is([type="checkbox"], [type="radio"]):not(:checked) { background-color: #1f2c28; border-color: #6b8078; }
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #9db0a8; }
+
+/* Logo and messages that have colours written inside the page */
+html.dark [style*="color:#087f68"] { color: #4cc9a8 !important; }
+html.dark [style*="color:#18332b"] { color: #ffffff !important; }
+html.dark [style*="color:#64748b"] { color: #9db0a8 !important; }
+html.dark [style*="background:#fceaea"] { background: #42201f !important; color: #ffaaa3 !important; }
