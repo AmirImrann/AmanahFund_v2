@@ -139,12 +139,16 @@ class SuspensionTest extends TestCase
         $this->post(route('admin.suspensions.lift', $suspension), ['photo_result' => 'Verified'])->assertStatus(422);
     }
 
-    public function test_ban_does_not_lift_itself_and_counts_offences(): void
+        public function test_ban_does_not_lift_itself_and_counts_offences(): void
     {
         $suspension = $this->suspend(3);
         $this->travel(4)->days();
         $this->assertTrue($suspension->fresh()->isOverdue());
         $this->assertSame('Suspended', $this->organization()->status);
+
+        // The idle logout ends the admin's session after 4 days, so log in again.
+        $this->flushSession();
+        $this->actingAs($this->user('admin'), 'web');
         $this->get(route('admin.suspensions.index'))->assertOk()->assertSee('Decision overdue');
 
         $this->post(route('admin.suspensions.extend', $suspension), ['days' => 7])->assertSessionHasNoErrors();
